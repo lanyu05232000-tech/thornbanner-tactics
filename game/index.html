@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thornbanner — a turn-based tactics campaign</title>
+<meta name="description" content="Lead six bannerfolk through four battles: terrain, weapon triangle, abilities, counterattacks and an enemy that hunts your lord.">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand"><span class="bannerMark" aria-hidden="true"></span>
+      <div><strong>THORNBANNER</strong><small id="missionName">A turn-based tactics campaign</small></div>
+    </div>
+    <div class="meters">
+      <div class="pill" title="Turn"><span>Turn</span><b id="turnLabel">–</b></div>
+      <div class="pill" title="Phase"><span>Phase</span><b id="phaseLabel">Menu</b></div>
+      <div class="pill" title="Gold"><span>Gold</span><b id="goldLabel">0</b></div>
+      <div class="pill" title="Score"><span>Score</span><b id="scoreLabel">0</b></div>
+    </div>
+  </header>
+
+  <div id="stage">
+    <section id="boardWrap" aria-label="Battlefield">
+      <canvas id="board" width="792" height="660"></canvas>
+      <div id="overlay" hidden></div>
+    </section>
+
+    <aside id="panel">
+      <section id="objectiveBox">
+        <h2 id="objectiveTitle">Objective</h2>
+        <p id="objectiveText">Choose a campaign from the menu.</p>
+        <div id="armyBar" aria-label="Army strength"></div>
+      </section>
+
+      <section id="unitCard">
+        <h2 id="unitName">No unit selected</h2>
+        <p id="unitSub">Click a blue unit to see where it can move. Red tiles are enemy threat range (T).</p>
+        <div id="unitStats"></div>
+        <div id="forecast" hidden></div>
+      </section>
+
+      <nav id="actions" aria-label="Unit actions"></nav>
+
+      <section id="logBox">
+        <h2>Battle log</h2>
+        <ol id="log"></ol>
+      </section>
+
+      <footer id="controls">
+        <button id="endTurnBtn" class="primary">End Turn</button>
+        <button id="threatBtn" title="Toggle enemy threat range (T)">Threat</button>
+        <button id="nextBtn" title="Next ready unit (Tab)">Next unit</button>
+        <button id="helpBtn" title="Help (H)">Help</button>
+        <button id="soundBtn" title="Sound (M)">Sound on</button>
+        <button id="menuBtn" title="Menu (Esc)">Menu</button>
+      </footer>
+      <p id="keys">Mouse/touch or Arrows+Enter · E end turn · T threat · Tab next</p>
+    </aside>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
